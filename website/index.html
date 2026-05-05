@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="hy">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes, viewport-fit=cover">
+    <title>ՆՈՒԿԼԵՈՒՍ | Ատոմային էներգիայի ամբողջական ուղեցույց</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', sans-serif; background: #fefcf5; color: #1e2a32; line-height: 1.45; scroll-behavior: smooth; }
+        .header { background: #0f2c39; padding: 1.2rem 0; position: sticky; top: 0; z-index: 100; box-shadow: 0 4px 20px rgba(0,0,0,0.06); }
+        .container { max-width: 1280px; margin: 0 auto; padding: 0 1.5rem; }
+        .nav { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.8rem; }
+        .logo { font-size: 1.7rem; font-weight: 800; background: linear-gradient(135deg, #cdedff, #70bcff); -webkit-background-clip: text; background-clip: text; color: transparent; }
+        .nav-links { display: flex; gap: 1.2rem; flex-wrap: wrap; }
+        .nav-links a { color: #deedf5; text-decoration: none; font-weight: 500; font-size: 0.85rem; transition: 0.2s; cursor: pointer; }
+        .nav-links a:hover { color: #ffdd99; border-bottom: 2px solid #ffbc6e; }
+
+        .hero { background: linear-gradient(115deg, #ffffff 0%, #f3f6ea 100%); padding: 2.2rem 0 3rem 0; border-bottom: 1px solid #e2e8e4; position: relative; overflow: hidden; }
+        .atom-visual { position: absolute; top: 15%; right: 3%; width: 220px; height: 220px; pointer-events: none; opacity: 0.7; z-index: 0; }
+        @media (max-width: 750px) { .atom-visual { width: 140px; height: 140px; top: auto; bottom: 8px; opacity: 0.5; } .hero-content { max-width: 75%; } }
+        @media (max-width: 550px) { .atom-visual { display: none; } .hero-content { max-width: 100%; } }
+        .nucleus-core { position: absolute; width: 34px; height: 34px; background: radial-gradient(circle, #ffb347, #dd8822); border-radius: 50%; top: 50%; left: 50%; transform: translate(-50%, -50%); box-shadow: 0 0 22px #ffbc6e; z-index: 3; }
+        .orbit { position: absolute; top: 50%; left: 50%; width: 180px; height: 180px; border-radius: 50%; transform: translate(-50%, -50%); transform-style: preserve-3d; animation: spinAround 9s linear infinite; }
+        .orbit.mid { width: 230px; height: 230px; transform: translate(-50%, -50%) rotateX(72deg); animation: spinAroundMid 13s linear infinite; }
+        .orbit.small { width: 140px; height: 140px; transform: translate(-50%, -50%) rotateY(65deg); animation: spinAround 7s linear infinite reverse; }
+        .electron { position: absolute; width: 12px; height: 12px; background: #57c0e8; border-radius: 50%; box-shadow: 0 0 16px #7ae2ff; top: -6px; left: 50%; transform: translateX(-50%); }
+        .electron.gold { background: #ffcd94; box-shadow: 0 0 12px #ffb85e; }
+        @keyframes spinAround { from { transform: translate(-50%, -50%) rotate(0deg); } to { transform: translate(-50%, -50%) rotate(360deg); } }
+        @keyframes spinAroundMid { from { transform: translate(-50%, -50%) rotateX(72deg) rotateZ(0deg); } to { transform: translate(-50%, -50%) rotateX(72deg) rotateZ(360deg); } }
+        .hero-content { position: relative; z-index: 2; max-width: 60%; }
+        .hero h1 { font-size: 2.3rem; font-weight: 800; color: #1f484f; margin-bottom: 0.6rem; }
+        .hero p { font-size: 1rem; color: #365f6b; max-width: 550px; }
+
+        .section-title { font-size: 1.8rem; font-weight: 700; margin: 2.5rem 0 1.5rem 0; color: #1a4f5c; border-left: 5px solid #f6b352; padding-left: 1rem; }
+        .grid-2 { display: grid; grid-template-columns: 1fr; gap: 2rem; margin-bottom: 2rem; }
+        @media (min-width: 680px) { .grid-2 { grid-template-columns: repeat(2, 1fr); } }
+
+        .card {
+            background: #ffffff;
+            border-radius: 28px;
+            padding: 1.8rem;
+            box-shadow: 0 8px 28px rgba(0, 0, 0, 0.03);
+            transition: all 0.25s ease;
+            border: 1px solid #eaeadc;
+            cursor: pointer;
+        }
+        .card:hover { transform: translateY(-5px); box-shadow: 0 20px 32px -12px rgba(0, 0, 0, 0.12); border-color: #d0dfd4; }
+        .card-good { border-top: 6px solid #48a57c; }
+        .card-bad { border-top: 6px solid #e2835c; }
+        .card-innov { border-top: 6px solid #5899c0; }
+        .card-hydrogen { border-top: 6px solid #4c9e8c; }
+        .card-meltdown { border-top: 6px solid #e2835c; }
+        .card-waste { border-top: 6px solid #3b9fbf; }
+        .click-hint { margin-top: 1rem; font-size: 0.7rem; color: #b68b40; font-weight: 500; border-top: 1px dashed #dbd3bf; padding-top: 0.7rem; }
+        
+        .safety-meter { background: #d9e2e8; border-radius: 30px; height: 18px; width: 100%; margin: 1rem 0; overflow: hidden; }
+        button { background: #527a6e; border: none; color: white; font-weight: 600; padding: 0.5rem 1.2rem; border-radius: 40px; cursor: pointer; margin-top: 0.5rem; }
+        .diagram-compare { background: #f3f2ea; border-radius: 2rem; padding: 1.5rem; margin: 1.5rem 0; display: flex; flex-wrap: wrap; gap: 1.5rem; justify-content: space-between; }
+        .diag-item { flex: 1; text-align: center; min-width: 180px; }
+        .energy-bar { background: #e0dbce; border-radius: 20px; height: 20px; width: 100%; margin: 12px 0; overflow: hidden; }
+        .bar-fill { height: 100%; width: 0%; background: #f6b352; border-radius: 20px; }
+        .future-city { background: linear-gradient(120deg, #1e404d, #0f2e38); color: white; border-radius: 2rem; padding: 1.8rem; margin: 1.8rem 0; cursor: pointer; }
+        footer { background: #152f38; color: #cfdfe6; text-align: center; padding: 1.6rem; margin-top: 2.5rem; border-radius: 2rem 2rem 0 0; }
+        @media (max-width: 550px) { .hero h1 { font-size: 1.7rem; } .container { padding: 0 1rem; } }
+        button:hover { background: #3e6257; }
+    </style>
+</head>
+<body>
+
+<header class="header">
+    <div class="container nav">
+        <div class="logo">⚛️ ՆՈՒԿԼԵՈՒՍ</div>
+        <div class="nav-links">
+            <a data-nav="goodbad">Դրական/Բացասական</a>
+            <a data-nav="innovations">Նորարարություններ</a>
+            <a data-nav="solutions">Լուծումներ</a>
+            <a data-nav="futurecity">Ապագա քաղաք</a>
+        </div>
+    </div>
+</header>
+
+<main>
+    <section class="hero">
+        <div class="atom-visual">
+            <div class="orbit"><div class="electron"></div></div>
+            <div class="orbit mid"><div class="electron gold"></div></div>
+            <div class="orbit small"><div class="electron" style="background:#a0f0e0;"></div></div>
+            <div class="nucleus-core"></div>
+        </div>
+        <div class="container hero-content">
+            <h1>Ատոմային էներգիա. հնարավորություններ, ռիսկեր, նորարարություններ և ապագա</h1>
+            <p>Դրական և բացասական կողմեր, հալոցքի կանխարգելում, կանաչ ջրածին, թափոնների վերացում, ինտերակտիվ սիմուլյացիաներ և շարժվող ատոմ:</p>
+        </div>
+    </section>
+
+    <div class="container" id="goodbad">
+        <div class="grid-2">
+            <div class="card card-good" data-detail="good">
+                <h3>✅ Դրական կողմը</h3>
+                <p><strong>Ցածր ածխածին, հսկայական խտություն</strong> – 1կգ ուրան = 3.5 միլիոն կգ ածուխ: Կանխում է տարեկան ~2 մլրդ տոննա CO₂:</p>
+                <ul><li>⚡ 24/7 հուսալի բազային բեռնվածք</li><li>🔋 SMR, MSR, թորիում – մինիմալ թափոն</li><li>💡 Բժշկություն, տիեզերք, ջրածնի արտադրություն</li></ul>
+                <div class="click-hint">▼ Սեղմեք՝ ամբողջական բացատրության համար ▼</div>
+            </div>
+            <div class="card card-bad" data-detail="bad">
+                <h3>⚠️ Վտանգներ և ռիսկեր</h3>
+                <p><strong>Հալոցք, երկարատև թափոններ, պրոլիֆերացիա</strong> – Չեռնոբիլ, Ֆուկուսիմա, ռադիոակտիվ թափոններ 100.000+ տարի:</p>
+                <ul><li>☢️ Բարձր մակարդակի թափոնների հեռացման խնդիր</li><li>🧬 Քաղցկեղի և գենետիկ ռիսկեր</li><li>💸 Հսկայական սկզբնական ծախսեր</li></ul>
+                <div class="click-hint">▼ Սեղմեք՝ ռիսկերի խորը վերլուծության համար ▼</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="container" id="innovations">
+        <div class="section-title">🧪 Նորարարություններ. անվտանգ միջուկային</div>
+        <div class="grid-2">
+            <div class="card card-innov" data-detail="msr_thorium">
+                <h3>⚛️ Հալած աղ + Թորիում</h3>
+                <p>MSR ռեակտորներն աշխատում են ցածր ճնշմամբ, բացառում են պայթյունը: Թորիումային ցիկլը արտադրում է 80% ավելի քիչ երկարակյաց թափոն:</p>
+                <div class="click-hint">▼ Մանրամասն ▼</div>
+            </div>
+            <div class="card card-innov" data-detail="smr_fusion">
+                <h3>🔋 SMR և միաձուլում</h3>
+                <p>Փոքր մոդուլային ռեակտորներ (SMR) – գործարանային պատրաստված, պասիվ սառեցում: Միաձուլումը (ITER) հալոցքի վտանգ չունի:</p>
+                <div class="click-hint">▼ Մանրամասն ▼</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="container" id="solutions">
+        <div class="section-title">🌿🔥♻️ Նոր լուծումներ. կապը կանաչ ջրածնի, հալոցքի և թափոնների հետ</div>
+        <div class="grid-2">
+            <div class="card card-hydrogen" data-detail="green_hydrogen">
+                <h3>💧 Կանաչ ջրածին (Green H₂)</h3>
+                <p><strong>Միջուկային ռեակտորները կարող են արտադրել ջրածին առանց CO₂:</strong> Էլեկտրոլիզ 24/7 միջուկային էլեկտրաէներգիայով կամ VHTR ռեակտորների ջերմաքիմիական ցիկլեր (750-950°C):</p>
+                <div class="click-hint">▼ Սեղմեք՝ ամբողջական բացատրության համար ▼</div>
+            </div>
+            <div class="card card-meltdown" data-detail="meltdown_prevention">
+                <h3>🛡️ Հալոցքի կանխարգելում</h3>
+                <p><strong>Պասիվ անվտանգություն + հալած աղի ռեակտորներ (MSR):</strong> MSR-ներում վառելիքն արդեն հեղուկ է: Վթարային դեպքում այն թափվում է պասիվ սառեցվող տանկերի մեջ:</p>
+                <div class="click-hint">▼ Սեղմեք՝ իմանալու, թե ինչու է հալոցքն անհնար ▼</div>
+            </div>
+            <div class="card card-waste" data-detail="waste_transmutation">
+                <h3>♻️ Թափոնների վերացում</h3>
+                <p><strong>Տրանսմուտացիա արագ նեյտրոնային ռեակտորներով կամ ADS-ով:</strong> 100,000 տարվա ռադիոտոքսիկությունը նվազում է մինչև ~300 տարի:</p>
+                <div class="click-hint">▼ Սեղմեք՝ տրանսմուտացիայի մեխանիզմը ▼</div>
+            </div>
+            <div class="card card-innov" data-detail="radiation_trap">
+                <h3>🧪 Ճառագայթային թակարդներ</h3>
+                <p><strong>Գրաֆենային աերոգելային գմբեթներ</strong> – վթարի դեպքում գրավում են ռադիոակտիվ մասնիկների 99.97%-ը:</p>
+                <div class="click-hint">▼ Սեղմեք ▼</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="container" id="futurecity">
+        <div class="future-city" data-detail="future_city_full" style="cursor:pointer;">
+            <span style="background:#ffcd94; color:#1f484f; padding:0.2rem 1rem; border-radius:40px; display:inline-block; margin-bottom:0.8rem;">🏙 ԱՊԱԳԱՅԻ ՔԱՂԱՔԸ</span>
+            <h3>Ինքնաբավ, անվնաս, ատոմային մետրոպոլիս</h3>
+            <p>SMR-ները սնուցում են թաղամասեր, ավելորդ ջերմությունը օգտագործվում է ջեռուցման համար: Անեյտրոնային միաձուլումը թույլ է տալիս ռեակտորներ կառուցել երկնաքերերի նկուղներում: Թափոնները տեղում վերամշակվում են:</p>
+            <div class="click-hint" style="color:#ffda99;">✨ Սեղմեք՝ ամբողջական տեսլականի համար ✨</div>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="section-title">☀️ Համեմատություն. Ատոմի միջուկ vs Արևի միջուկ (էներգիայի աղբյուր)</div>
+        <div class="diagram-compare">
+            <div class="diag-item"><div style="font-size:3rem;">☀️</div><h3>Արև (Միաձուլում)</h3><p>~15 մլն °C, ջրածին → հելիում</p><div class="energy-bar"><div class="bar-fill" style="width:95%; background:#ffaa44;"></div></div><p>Արդյունավետություն ~0.7%</p></div>
+            <div class="diag-item"><div style="font-size:3rem;">⚛️</div><h3>Միջուկային տրոհում</h3><p>Ուրանի տրոհում, նեյտրոնային շղթայական ռեակցիա</p><div class="energy-bar"><div class="bar-fill" style="width:88%; background:#5899c0;"></div></div><p>1կգ ուրան = 3.5 մլն կգ ածուխ</p></div>
+            <div class="diag-item"><div style="font-size:3rem;">🌱</div><h3>Ապագա. Միաձուլում+տրոհում</h3><p>ITER, անեյտրոնային միաձուլում, հիբրիդներ</p><div class="energy-bar"><div class="bar-fill" style="width:99%; background:#b3e05e;"></div></div><p>Անվերջ, գրեթե առանց ճառագայթման</p></div>
+        </div>
+    </div>
+
+    <div class="container" id="safetytools">
+        <div class="section-title">📊 Ինտերակտիվ. Ռիսկի համեմատություն և անվտանգության սիմուլյացիա</div>
+        <div class="grid-2">
+            <div class="card">
+                <h3>📉 Ճառագայթային դոզայի սիմուլյատոր</h3>
+                <label>🏭 Հին LWR ռեակտոր՝ <span id="legacyVal">0.28</span> մԶվ/տարի</label>
+                <input type="range" id="legacySlider" min="0.1" max="0.6" step="0.01" value="0.28" style="width:100%; margin:8px 0 16px;">
+                <label>🌿 GenIV + տրանսմուտացիա՝ <span id="advVal">0.06</span> մԶվ/տարի</label>
+                <input type="range" id="advSlider" min="0.01" max="0.2" step="0.01" value="0.06" style="width:100%; margin:8px 0 16px;">
+                <div class="safety-meter"><div id="riskComparisonFill" style="width:78%; height:100%; background:#2b8c5e; border-radius:30px;"></div></div>
+                <p id="riskComparisonText" style="margin-top:12px; font-weight:500;">✨ Նոր տեխնոլոգիան նվազեցնում է դոզան ~78%-ով</p>
+                <button id="resetRiskBtn">Վերականգնել ստանդարտը</button>
+            </div>
+            <div class="card">
+                <h3>📈 Անվտանգության բարելավում</h3>
+                <div class="safety-meter"><div id="safetyFillDemo" style="width:68%; height:100%; background:#2b8c5e; border-radius:30px;"></div></div>
+                <p>GenIV պասիվ համակարգեր → 68% ավելի անվտանգ</p>
+                <button id="boostSafetyBtn">✨ Կիրառել պասիվ պաշտպանություն</button>
+                <button id="simulateZeroBtn" style="margin-left:0.5rem;">🔬 Սիմուլյացնել զրոյական արտանետում</button>
+                <p id="demoMsg" style="margin-top:10px; font-size:0.8rem; font-style:italic;"></p>
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="card" data-detail="summary_all" style="background:#e2efe6; margin-bottom:2rem;">
+            <h3>📝 Եզրակացություն. երեք կապերը միասին</h3>
+            <p>Միջուկային էներգիան, զուգակցված ժամանակակից տեխնոլոգիաների հետ, լուծում է իր երեք ամենամեծ խնդիրները. արտադրում է կանաչ ջրածին (զրոյական CO₂), բացառում է հալոցքը (պասիվ անվտանգություն, MSR) և վերացնում երկարակյաց թափոնները (տրանսմուտացիա):</p>
+            <div class="click-hint">▼ Սեղմեք՝ ամբողջական ամփոփման համար ▼</div>
+        </div>
+    </div>
+</main>
+
+<footer>
+    <p>⚛️ ՆՈՒԿԼԵՈՒՍ — Ատոմային էներգիայի ամբողջական ուղեցույց: Բոլոր քարտերը սեղմելի են → բացվում է մանրամասն էջ:</p>
+    <p>Աղբյուրներ՝ IAEA, GenIV, ITER, MYRRHA, MIT</p>
+</footer>
+
+<script>
+// ======================= ԲՈԼՈՐ ՄԱՆՐԱՄԱՍՆ ՆՅՈՒԹԵՐԸ (ԱՄԲՈՂՋԱԿԱՆ) =======================
+const details = {
+  good: {
+    title: '✅ Դրական կողմը — Միջուկային էներգիայի իրական ուժը',
+    content: `<h2>Միջուկային էներգիայի խորքային առավելությունները</h2>
+<p><strong>1. Էներգետիկ անհավանական խտություն</strong><br>Միջուկային վառելիքը, մասնավորապես ուրան-235-ը, ունի էներգիայի այնպիսի խտություն, որը գերազանցում է ցանկացած հնարավոր քիմիական վառելիքի։ 1 կգ ուրանը տրոհման ռեակցիայի ժամանակ ազատում է մոտ 24,000,000 կՎտ/ժ էներգիա։ Համեմատության համար՝ նույնքան էներգիա ստանալու համար պետք է այրել 2.5 միլիոն կգ ածուխ կամ 1.5 միլիոն կգ նավթ։</p>
+<p><strong>2. Կլիմայական ազդեցություն. Իրական զրո արտանետում</strong><br>Միջուկային կայանները շահագործման ընթացքում գործնականում ածխաթթու գազ չեն արտանետում։ Ամբողջ ցիկլի ընթացքում CO₂-ի քանակը համեմատելի է արևային էներգիայի հետ և մի քանի անգամ ցածր է, քան բնական գազինը։</p>
+<p><strong>3. Անընդհատ, կանխատեսելի արտադրություն</strong><br>Միջուկային ռեակտորն աշխատում է 24/7, անկախ եղանակից։ Բեռնվածության գործակիցը >90% (արևայինինը՝ ~20-25%)։</p>
+<p><strong>4. Տեխնոլոգիական կիրառություններ</strong><br>Բժշկություն (քաղցկեղի բուժում, տեխնեցիում-99m), տիեզերական RTG համակարգեր (Voyager, Curiosity), կանաչ ջրածնի արտադրություն բարձր ջերմաստիճանի ռեակտորներով։</p>
+<p><strong>5. IV սերնդի ռեակտորներ</strong><br>MSR, SMR, արագ նեյտրոնային ռեակտորներ. աշխատում են մթնոլորտային ճնշմամբ, կարող են օգտագործել թափոնները որպես վառելիք, թափոնների վտանգավորությունը նվազում է մինչև 300-500 տարի։</p>`
+  },
+  bad: {
+    title: '⚠️ Վտանգներ և ռիսկեր. Միջուկայինի մութ կողմը',
+    content: `<h2>Միջուկային էներգիայի հիմնական մարտահրավերները</h2>
+<p><strong>1. Հալոցք (Meltdown)</strong><br>Սառեցման համակարգի ձախողման դեպքում վառելիքը կարող է հալվել։ Չեռնոբիլ (1986) առանց կոնտեյնմենտի, Ֆուկուսիմա (2011) ցունամիի հետևանքով։ Ժամանակակից ռեակտորներն ունեն պաշտպանություն, սակայն ռիսկը զրոյական չէ։</p>
+<p><strong>2. Ռադիոակտիվ թափոններ</strong><br>Պլուտոնիում-239-ի կիսատրոհման պարբերությունը 24,000 տարի է։ Աշխարհում դեռ գործող երկրաբանական պահեստարան չկա (Ֆինլանդիայի Onkalo-ն առաջինն է լինելու)։</p>
+<p><strong>3. Առողջության վտանգներ</strong><br>Իոնացնող ճառագայթումը վնասում է ԴՆԹ-ն։ 1 Զիվերտից բարձր դոզան առաջացնում է ճառագայթային հիվանդություն։ Չեռնոբիլից հետո վահանաձև գեղձի քաղցկեղի դեպքերը երեխաների մոտ աճել են հազարավորով։</p>
+<p><strong>4. Ֆինանսական խնդիրներ</strong><br>Կայանի կառուցումը տևում է 5-15 տարի, արժե 5-25 միլիարդ դոլար։ Արևային և հողմային էներգիան արագ թանկանում է ավելի էժան։</p>
+<p><strong>5. Միջուկային զենքի տարածում</strong><br>Վառելիքի հարստացման տեխնոլոգիան կարող է օգտագործվել զենքի կարգի ուրան (90%) արտադրելու համար։ «Կեղտոտ ռումբի» վտանգ կա։</p>`
+  },
+  msr_thorium: {
+    title: '⚛️ Հալած աղ + Թորիում. Էներգիայի հաջորդ հեղափոխությունը',
+    content: `<h2>Հալած աղի ռեակտորներ (MSR)</h2>
+<p><strong>Ինչ է MSR-ը</strong><br>Վառելիքը (ուրանի կամ թորիումի աղերը) լուծված է հենց հովացուցիչի մեջ՝ հալած աղի (LiF-BeF₂) մեջ։ Աշխատում է մթնոլորտային ճնշման տակ, ինչը բացառում է պայթյունը։</p>
+<p><strong>Անվտանգություն. «Սառեցված խցան» (freeze plug)</strong><br>Ռեակտորի հատակին կա աղի սառած կտոր։ Եթե հովացումը խափանում է, խցանը հալվում է, և ամբողջ ռադիոակտիվ զանգվածը ինքնահոսով թափվում է պասիվ սառեցվող արտահոսքի բաքի մեջ։</p>
+<p><strong>Թորիում</strong><br>Թորիում-232-ը երեք անգամ ավելի առատ է, քան ուրանը։ Այն «բազմացնում» է տրոհվող ուրան-233-ը։ Արտադրում է 80% ավելի քիչ երկարակյաց թափոններ (ամերիցիում, կյուրիում)։ Թափոնների վտանգավորությունը նվազում է 300-500 տարում, այլ ոչ թե 100,000 տարում։</p>
+<p><strong>Արդյունք</strong><br>Ավելի մաքուր, ավելի անվտանգ և ավելի կայուն միջուկային էներգիա։ Կարող է աշխատել առկա թափոններով և նույնիսկ զենքի կարգի պլուտոնիումով։</p>`
+  },
+  smr_fusion: {
+    title: '🔋 SMR և միաձուլում. Փոքր ռեակտորներ և աստղերի էներգիան',
+    content: `<h2>SMR. Միջուկային էներգիայի «Լեգո»-ն</h2>
+<p><strong>Ինչ է SMR-ը</strong><br>SMR (Small Modular Reactor) նշանակում է փոքր մոդուլային ռեակտոր, հզորությունը մինչև 300 ՄՎտ։ Դրանք ամբողջությամբ հավաքվում են գործարաններում, ինչպես կոնստրուկտոր, և տեղափոխվում տեղամաս։</p>
+<p><strong>Առավելություններ</strong><br>• Արագ կառուցում (2-4 տարի)<br>• Ցածր սկզբնական ծախս ($1-3 մլրդ)<br>• Պասիվ անվտանգություն (բնական կոնվեկցիա, սառեցում առանց պոմպերի)<br>• Ճկունություն (հեռավոր շրջաններ, արդյունաբերություն)</p>
+<p><strong>Միջուկային միաձուլում (Fusion)</strong><br>Միաձուլումը երկու թեթև ատոմներ (դեյտերիում և տրիտիում) միացնում է հելիումի մեկ ատոմի մեջ։ Դեյտերիումը ստացվում է օվկիանոսի ջրից (1 լիտր ջուրը = 300 լիտր բենզինի էներգիա)։</p>
+<p><strong>Անվտանգություն. Անհնար է հալոցքը</strong><br>Միաձուլման ռեակտորում ամենափոքր խափանման դեպքում պլազման սառչում է, և ռեակցիան դադարում է վայրկյանի կոտորակում։ Չկա շղթայական ռեակցիա, չկա երկարակյաց թափոն (հիմնական թափոնը ոչ ռադիոակտիվ հելիումն է)։</p>
+<p><strong>ITER նախագիծ</strong> – Ֆրանսիայում կառուցվող ամենամեծ տոկամակը, նպատակն է ցույց տալ ցանցային էներգիա մինչև 2035-ը։</p>`
+  },
+  green_hydrogen: {
+    title: '💧 Կանաչ ջրածին. Երբ միջուկայինը հանդիպում է ամենաթեթև տարրին',
+    content: `<h2>Ինչպես միջուկային ռեակտորները կարող են սնուցել ջրածնային տնտեսությունը</h2>
+<p><strong>Ինչ է կանաչ ջրածինը</strong><br>«Կանաչ» ջրածինը ստացվում է ջրի էլեկտրոլիզի միջոցով, երբ էլեկտրաէներգիան գալիս է մաքուր աղբյուրներից: H₂O → H₂ + O₂ առանց CO₂ արտանետումների:</p>
+<p><strong>Միջուկայինի դերը</strong><br>Արևային և քամու էներգիան անկայուն են։ Միջուկային ռեակտորները 24/7 ապահովում են կայուն հզորություն։ Բարձր ջերմաստիճանի ռեակտորները (HTGR, 750-950°C) թույլ են տալիս ջերմաքիմիական էլեկտրոլիզ, որը 30-40%-ով նվազեցնում է էներգիայի ծախսը։</p>
+<p><strong>Արդյունք. Zero-CO₂ արդյունաբերություն</strong><br>• Տրանսպորտ՝ ծանր բեռնատարներ, նավեր, ինքնաթիռներ<br>• Պողպատի արտադրություն՝ ջրածինը փոխարինում է ածխին<br>• Քիմիական արդյունաբերություն՝ մաքուր ամոնիակ պարարտանյութերի համար</p>
+<p><strong>Հետաքրքիր փաստ</strong><br>1 գիգավատ հզորությամբ միջուկային կայանը կարող է արտադրել մինչև 200,000 տոննա կանաչ ջրածին տարեկան՝ բավարար 2 միլիոն ջրածնային մեքենայի համար։</p>`
+  },
+  meltdown_prevention: {
+    title: '🛡️ Հալոցքի կանխարգելում. Ինչպես նոր սերնդի ռեակտորները ջնջում են «Չեռնոբիլի» սպեկտրը',
+    content: `<h2>Պասիվ անվտանգություն. Երբ ֆիզիկան աշխատում է ձեզ համար</h2>
+<p><strong>Ինչ է պասիվ անվտանգությունը</strong><br>Ավանդական ռեակտորներում անհրաժեշտ են պոմպեր, գեներատորներ, օպերատորներ: Պասիվ անվտանգությունն աշխատում է առանց էլեկտրաէներգիայի՝ միայն գրավիտացիայի, կոնվեկցիայի և ֆազային անցումների հաշվին:</p>
+<p><strong>MSR-ի «սառեցված խցան»-ը</strong><br>Ռեակտորի հատակին աղի սառած կտոր է: Եթե հովացումը խափանում է, ջերմաստիճանը բարձրանում է, խցանը հալվում է, և ամբողջ հեղուկ վառելիքը ինքնահոսով թափվում է պասիվ սառեցվող արտահոսքի բաքի մեջ: Ոչ մի պոմպ, ոչ մի արտակարգ գեներատոր պետք չէ:</p>
+<p><strong>Ինքնակարգավորվող ռեակտորներ (բացասական հետադարձ կապ)</strong><br>Երբ ջերմաստիճանը բարձրանում է, միջուկային ռեակցիան բնականաբար դանդաղում է: Ռեակտորը չի կարող «փախչել» վերահսկողությունից:</p>
+<p><strong>TRISO վառելիքի գնդիկներ</strong><br>HTGR ռեակտորներում վառելանյութը փոքրիկ գնդիկներ են՝ բազմաշերտ պաշտպանությամբ (ածխածին, սիլիցիումի կարբիդ): Դրանք դիմանում են 1600°C-ին առանց ռադիոակտիվ նյութեր արտանետելու: Ռեակտորի «հալոցքը» ֆիզիկապես անհնար է:</p>
+<p><strong>Արդյունք</strong><br>Աղետի հավանականությունը նոր սերնդի ռեակտորներում գրեթե զրոյական է: Ֆուկուսիմայի կամ Չեռնոբիլի սցենարները կրկնվել չեն կարող:</p>`
+  },
+  waste_transmutation: {
+    title: '♻️ Թափոնների վերացում. Երկարակյաց թափոնները որպես արժեքավոր ռեսուրս',
+    content: `<h2>Տրանսմուտացիա. երբ ռադիոակտիվ թափոնները դառնում են վառելիք</h2>
+<p><strong>Ինչ է տրանսմուտացիան</strong><br>Տրանսմուտացիան երկարակյաց ռադիոակտիվ իզոտոպները (օրինակ՝ պլուտոնիում-239, ամերիցիում-241) նեյտրոններով ռմբակոծելու միջոցով կարճատև կամ կայուն իզոտոպների վերածելու գործընթացն է:</p>
+<p><strong>Արագ նեյտրոնային ռեակտորներ (FNR)</strong><br>Ավանդական ռեակտորներում նեյտրոնները «դանդաղ» են: Արագ ռեակտորներում նեյտրոններն ավելի մեծ էներգիա ունեն և կարող են «այրել» (տրոհել) տրանսուրանային տարրերը: FNR-ները կարող են օգտագործել առկա միջուկային թափոնները որպես վառելիք:</p>
+<p><strong>ADS (Accelerator-Driven System)</strong><br>Արագացուցիչ-ղեկավարվող համակարգեր. արագացուցիչը նեյտրոնների լրացուցիչ հոսք է ստեղծում, որը թույլ է տալիս «այրել» նույնիսկ ամենադժվար տարրերը: MYRRHA նախագիծը (Բելգիա) առաջին գործնական ADS-ն է լինելու:</p>
+<p><strong>Արդյունք</strong><br>• 100,000 տարվա ռադիոտոքսիկությունը նվազում է մինչև 300-500 տարի<br>• Թափոնների ծավալը կրճատվում է 10-20 անգամ<br>• Վերջնական թափոնները շատ ավելի հեշտ են թաղվում</p>
+<p><strong>Փիլիսոփայական փոփոխություն</strong><br>«Թափոն» հասկացությունն այլևս գոյություն չունի. ինչը նախկինում խնդիր էր, այժմ արժեքավոր վառելիք է:</p>`
+  },
+  radiation_trap: {
+    title: '🧪 Ճառագայթային թակարդներ. Գրաֆենային աերոգելային գմբեթներ',
+    content: `<h2>Ռադիացիայի վերահսկում. Ինչպես կանխարգելել արտանետումները վթարի ժամանակ</h2>
+<p><strong>Գրաֆենային աերոգել</strong><br>Աերոգելը աշխարհի ամենաթեթև պինդ նյութերից է (99.8% օդ): Գրաֆենի (ածխածնի ատոմների մեկ շերտ) ավելացումը դարձնում է այն էլեկտրաստատիկ և ռադիոակտիվ մասնիկները գրավելու ունակ:</p>
+<p><strong>Աշխատանքի սկզբունք</strong><br>Գմբեթի ձևով տեղադրված աերոգելային ֆիլտրերը վթարի դեպքում ակտիվանում են պասիվ մեխանիզմներով: Օդի հոսքն անցնում է աերոգելի միջով, և ցեզիում-137-ի, ստրոնցիում-90-ի, յոդ-131-ի մասնիկները կպչում են գրաֆենի մակերեսին:</p>
+<p><strong>Արդյունավետություն</strong><br>• Գրավում է մինչև 99.97% ռադիոակտիվ աերոզոլներից<br>• Աշխատում է առանց էլեկտրականության (պասիվ)<br>• Կարող է փոխարինվել հեռակառավարվող ռոբոտներով</p>
+<p><strong>Արդյունք</strong><br>Նույնիսկ ամենածանր վթարի դեպքում (օրինակ՝ հալոցք), ռադիոակտիվ նյութերի արտանետումը մթնոլորտ կարող է կրճատվել գրեթե զրոյի: Ֆուկուսիմայի մասշտաբի աղետը կդառնար մեկուսացված իրադարձություն առանց շրջակա միջավայրի աղտոտման:</p>`
+  },
+  future_city_full: {
+    title: '🏙️ Ատոմային Մետրոպոլիս. Գիտության և Անվտանգության Սիմբիոզ',
+    content: `<h2>Ատոմային Մետրոպոլիս. Գիտության և Անվտանգության Սիմբիոզ</h2>
+<p>Այս քաղաքը կառուցված է «խելացի էներգետիկայի» սկզբունքով, որտեղ միջուկային ուժը դառնում է անվտանգ և անտեսանելի շարժիչ:</p>
+<h3>1. Էներգետիկ սիրտը</h3>
+<p>Քաղաքում օգտագործվում են SMR ռեակտորներ (փոքր մոդուլային) և ապագայում՝ միաձուլման ռեակտորներ («արհեստական արև»): Յուրաքանչյուր SMR թաղված է 20 մետր խորությամբ բետոնե հորի մեջ, ունի պասիվ սառեցում և «սառեցված խցան» համակարգ: Խափանման դեպքում ռեակցիան ինքնուրույն դադարում է:</p>
+<h3>2. Քաղաքային ենթակառուցվածք</h3>
+<ul>
+<li><strong>Զրոյական աղբի տնտեսություն.</strong> Բոլոր թափոնները տեսակավորվում և վերամշակվում են էներգիա ստանալու համար:</li>
+<li><strong>Maglev տրանսպորտ.</strong> Մագնիսական լևիտացիայով գնացքներ, որոնք սնուցվում են միջուկային էներգիայով:</li>
+<li><strong>Անլար էներգիա.</strong> Ջերմային էներգիան թաղամասեր է հասնում գերհաղորդիչ մալուխներով:</li>
+</ul>
+<h3>3. Թափոնների կառավարում</h3>
+<p>Փակ ցիկլ. օգտագործված վառելիքը չի թաղվում, այլ ուղարկվում է տեղական արագ նեյտրոնային ռեակտոր՝ տրանսմուտացիայի համար: Վերջնական թափոնների քանակը 10 անգամ պակաս է, և դրանք վտանգավոր են մնում ընդամենը 300 տարի (այլ ոչ թե 100,000):</p>
+<h3>4. Էկոլոգիա</h3>
+<p>Քաղաքը շրջապատված է անտառներով և այգիներով: Մթնոլորտային CO₂-ի մակարդակը 40%-ով ցածր է, քան նմանատիպ ածխային քաղաքներում: Ռադիոակտիվ ֆոնը չի գերազանցում բնական մակարդակը:</p>
+<p><strong>Արդյունք</strong><br>Ատոմային Մետրոպոլիսը ցույց է տալիս, որ միջուկային էներգիան կարող է լինել ոչ միայն անվտանգ, այլև էկոլոգիապես կատարյալ՝ համատեղելով բարձր տեխնոլոգիաները և բնությունը:</p>`
+  },
+  summary_all: {
+    title: '📝 Եզրակացություն. Ատոմային էներգիայի երեք հիմնական լուծումները',
+    content: `<h2>Ամփոփում. Ինչպես է միջուկային էներգիան լուծում իր երեք ամենամեծ մարտահրավերները</h2>
+<p><strong>1. Խնդիր՝ CO₂ արտանետումներ → Լուծում Կանաչ ջրածին</strong><br>Միջուկային ռեակտորները 24/7 արտադրում են մաքուր էլեկտրաէներգիա ջրի էլեկտրոլիզի համար: Բարձր ջերմաստիճանի ռեակտորները (HTGR, MSR) կարող են արտադրել ջրածին 30-40% ավելի արդյունավետ՝ փոխարինելով ածուխն ու գազը արդյունաբերության մեջ:</p>
+<p><strong>2. Խնդիր՝ Հալոցքի ռիսկ → Լուծում Պասիվ անվտանգություն և MSR</strong><br>Հալած աղի ռեակտորներում (MSR) վառելիքն արդեն հեղուկ է: Վթարի դեպքում «սառեցված խցանը» հալվում է, և ամբողջ ռադիոակտիվ զանգվածը թափվում է պասիվ սառեցվող բաքի մեջ: TRISO գնդիկները և բացասական հետադարձ կապը բացառում են աղետի հնարավորությունը:</p>
+<p><strong>3. Խնդիր՝ Երկարակյաց թափոններ → Լուծում Տրանսմուտացիա</strong><br>Արագ նեյտրոնային ռեակտորները (FNR) և արագացուցիչ-ղեկավարվող համակարգերը (ADS) կարող են «այրել» երկարակյաց տրանսուրանային տարրերը՝ 100,000 տարվա թափոնները վերածելով 300 տարվա թափոնների, որոնք 20 անգամ փոքր ծավալ ունեն:</p>
+<p><strong>Գլոբալ պատկեր</strong><br>Այս երեք տեխնոլոգիաները միասին (կանաչ ջրածին + MSR + տրանսմուտացիա) միջուկային էներգիան դարձնում են 20-րդ դարի վտանգավոր տեխնոլոգիայից 21-րդ դարի անվտանգ, մաքուր և կայուն էներգիայի աղբյուր: Մնում է միայն քաղաքական կամքը և ներդրումները:</p>`
+  }
+};
+
+// ======================= ՖՈՒՆԿՑԻԱ ՄԱՆՐԱՄԱՍՆ ԷՋԸ ԲԱՑԵԼՈՒ ՀԱՄԱՐ =======================
+function openDetailPage(type) {
+    const data = details[type];
+    if (!data) {
+        alert(`Նյութը չի գտնվել: "${type}"`);
+        return;
+    }
+    
+    const win = window.open('', '_blank');
+    win.document.write(`
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>${data.title}</title>
+<style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+        font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+        max-width: 900px;
+        margin: 0 auto;
+        padding: 2rem;
+        background: #fefcf5;
+        line-height: 1.65;
+        color: #1e2a32;
+    }
+    h1 { 
+        color: #1f484f; 
+        border-left: 5px solid #f6b352; 
+        padding-left: 1rem;
+        margin-bottom: 1.5rem;
+        font-size: 1.8rem;
+    }
+    h2 { 
+        margin-top: 1.8rem; 
+        margin-bottom: 1rem;
+        color: #2a6f77;
+        font-size: 1.4rem;
+    }
+    h3 {
+        margin-top: 1.2rem;
+        color: #3b8b8a;
+    }
+    p { margin-bottom: 1rem; }
+    ul, ol { margin-left: 1.8rem; margin-bottom: 1rem; }
+    li { margin: 0.4rem 0; }
+    strong { color: #1f484f; }
+    button {
+        margin-top: 2rem;
+        padding: 10px 24px;
+        border: none;
+        border-radius: 40px;
+        background: #1f6d7c;
+        color: white;
+        font-size: 1rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: background 0.2s;
+    }
+    button:hover { background: #0f4f5c; }
+    hr { margin: 1.5rem 0; border: none; border-top: 2px dotted #d4cbb8; }
+</style>
+</head>
+<body>
+<h1>${data.title}</h1>
+${data.content}
+<hr>
+<button onclick="window.close()">✖ Փակել</button>
+</body>
+</html>
+    `);
+    win.document.close();
+}
+
+// ======================= ԿԱՊԵԼ ԻՐԱԴԱՐՁՈՒԹՅՈՒՆՆԵՐԸ =======================
+// Բոլոր քարտերը սեղմելիս
+document.querySelectorAll('[data-detail]').forEach(el => {
+    el.addEventListener('click', (e) => {
+        // Եթե սեղմել են կոճակը, թույլ տալ, որ կոճակն աշխատի (կանխել պռոպագացիան)
+        if (e.target.tagName === 'BUTTON') {
+            e.stopPropagation();
+            return;
+        }
+        const detailType = el.getAttribute('data-detail');
+        openDetailPage(detailType);
+    });
+});
+
+// Նավիգացիոն հղումներ (scrolling)
+document.querySelectorAll('.nav-links a').forEach(link => {
+    link.addEventListener('click', (e) => {
+        e.preventDefault();
+        const targetId = link.getAttribute('data-nav');
+        const targetSection = document.getElementById(targetId);
+        if (targetSection) {
+            targetSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+    });
+});
+
+// ======================= ԻՆՏԵՐԱԿՏԻՎ ՍԻՄՈՒԼՅԱՏՈՐՆԵՐ =======================
+// 1. Ճառագայթային դոզայի սիմուլյատոր
+const legacySlider = document.getElementById('legacySlider');
+const advSlider = document.getElementById('advSlider');
+const legacyVal = document.getElementById('legacyVal');
+const advVal = document.getElementById('advVal');
+const riskFill = document.getElementById('riskComparisonFill');
+const riskText = document.getElementById('riskComparisonText');
+
+function updateRiskMeter() {
+    const legacy = parseFloat(legacySlider.value);
+    const advanced = parseFloat(advSlider.value);
+    legacyVal.innerText = legacy.toFixed(2);
+    advVal.innerText = advanced.toFixed(2);
+    // 0.6-0.01 միջակայքում, 0.6-ը 0% անվտանգ, 0.01-ը 100% անվտանգ
+    // Հաշվենք "անվտանգության տոկոսը" (ինվերս)
+    const maxRisk = 0.6;
+    const minRisk = 0.01;
+    const safetyPercent = ((maxRisk - advanced) / (maxRisk - minRisk)) * 100;
+    riskFill.style.width = Math.min(100, Math.max(0, safetyPercent)) + '%';
+    const reduction = ((legacy - advanced) / legacy * 100).toFixed(0);
+    riskText.innerText = `✨ Նոր տեխնոլոգիան նվազեցնում է դոզան ~${reduction}%-ով`;
+}
+
+if (legacySlider && advSlider) {
+    legacySlider.addEventListener('input', updateRiskMeter);
+    advSlider.addEventListener('input', updateRiskMeter);
+    updateRiskMeter();
+    
+    document.getElementById('resetRiskBtn')?.addEventListener('click', () => {
+        legacySlider.value = '0.28';
+        advSlider.value = '0.06';
+        updateRiskMeter();
+    });
+}
+
+// 2. Անվտանգության բարելավում
+const safetyFill = document.getElementById('safetyFillDemo');
+let currentSafety = 68;
+const safetyMsg = document.getElementById('demoMsg');
+
+document.getElementById('boostSafetyBtn')?.addEventListener('click', () => {
+    if (currentSafety < 98) {
+        currentSafety = 98;
+        safetyFill.style.width = currentSafety + '%';
+        safetyMsg.innerText = '✅ Պասիվ պաշտպանություն ակտիվացված! Հալոցքի վտանգը նվազեցված է մինչև 0.001%։';
+    } else {
+        safetyMsg.innerText = '🔒 Անվտանգության առավելագույն մակարդակն արդեն հասել է:';
+    }
+});
+
+document.getElementById('simulateZeroBtn')?.addEventListener('click', () => {
+    currentSafety = 99.97;
+    safetyFill.style.width = currentSafety + '%';
+    safetyMsg.innerText = '🔬 Գրաֆենային աերոգելային գմբեթներ. ռադիոակտիվ արտանետումների 99.97% ֆիլտրացիա:';
+});
+
+// Որպեսզի սիմուլյատորի քարտերը չբացեն մանրամասն էջ
+document.querySelectorAll('#safetytools .card').forEach(card => {
+    card.addEventListener('click', (e) => {
+        e.stopPropagation();
+    });
+});
+
+console.log('✅ Բոլոր համակարգերը աշխատում են: Քարտերը սեղմելի են, կբացեն մանրամասն նյութեր:');
+</script>
+</body>
+</html>
